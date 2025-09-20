@@ -7,6 +7,8 @@ import java.util.Map;
 import javax.crypto.SecretKey;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatusCode;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import io.jsonwebtoken.Claims;
@@ -32,7 +34,7 @@ public class JWTService {
             .signWith(SignatureAlgorithm.HS256, SECRET_KEY)
             .compact();
     }
-    public HashMap<String, String> verifyToken(String token){
+    public ResponseEntity<?> verifyToken(String token){
         HashMap<String, String> res = new HashMap<>();
         res.put("isValid", "false");
         try{
@@ -45,11 +47,11 @@ public class JWTService {
             if(claims != null){
                 res.put("isValid", "true");
                 res.put("Email", (String) claims.get("email"));
-                return res;
+                return ResponseEntity.status(HttpStatusCode.valueOf(200)).body(res);
             }else 
-            return res;
+            return ResponseEntity.status(HttpStatusCode.valueOf(401)).body(res);
         }catch(Exception e){
-            return res;
+            return ResponseEntity.status(HttpStatusCode.valueOf(403)).body(res);
         }
     }
 }

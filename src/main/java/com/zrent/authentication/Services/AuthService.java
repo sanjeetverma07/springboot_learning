@@ -96,7 +96,7 @@ public class AuthService {
     }
 
     public ResponseEntity<?> verifyToken(String token) {
-        return ResponseEntity.status(HttpStatusCode.valueOf(200)).body(jwtService.verifyToken(token)); 
+        return jwtService.verifyToken(token); 
     }
 
 }
